@@ -5,15 +5,33 @@
 
 struct termios original_termios;
 
+// TODO: Board state
+int board_width;
+int board_height;
+
+// TODO: Ant state
+int ant_position = 0;
+
+// TODO: Threading for input? -> hold board process until input has been handled
+
 void enter_buffer() {
   // swap buffers
   printf("\033[?1049h");
-  
-  // set background color
-  printf("\033[38;5;0m");
 
-  //printf("\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n\n");
-  printf("            \n");
+  // change screen width
+  printf("\033[=40h");
+
+  // set background color, clear background, return cursor to home
+  printf("\033[48;2;0;0;0m\033[2J\033[H");
+
+  // set foreground (text) color to white
+  printf("\033[38;2;255;255;255m");
+
+  // MOVE LATER set specific tile to white, the space is what colors the tile
+  printf("\033[10;100H\033[48;2;255;255;255m ");
+
+  // reset background color, return cursor to home
+  printf("\033[48;2;0;0;0m\033[H");
 
   fflush(stdout);
 }
